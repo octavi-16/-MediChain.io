@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validators - MediChain AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0B0F19',
+                        card: '#151B2B',
+                        brand: { 400: '#22d3ee', 500: '#06b6d4', 600: '#0891b2' }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0B0F19; color: #e2e8f0; }
+        .glass-panel {
+            background: rgba(21, 27, 43, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Custom Progress Bar */
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 99px;
+            overflow: hidden;
+            height: 6px;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #22d3ee, #3b82f6);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+        }
+        /* Rank Badge Styles */
+        .rank-1 { background: linear-gradient(135deg, #FFD700, #FDB931); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .rank-2 { background: linear-gradient(135deg, #E0E0E0, #BDBDBD); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .rank-3 { background: linear-gradient(135deg, #CD7F32, #A0522D); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[10%] right-[10%] w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[0%] left-[20%] w-[400px] h-[400px] bg-brand-600/10 rounded-full blur-[100px]"></div>
+    </div>
+
+    <nav class="fixed w-full z-50 transition-all duration-300 border-b border-white/5 glass-panel">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3 cursor-pointer group">
+                    <div class="relative w-10 h-10 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-brand-400 blur opacity-20 group-hover:opacity-40 transition"></div>
+                        <div class="relative w-full h-full bg-gradient-to-br from-brand-400 to-blue-600 rounded-xl flex items-center justify-center text-dark font-bold">
+                            <i class="fa-solid fa-cube text-lg"></i>
+                        </div>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-tight text-white">MediChain<span class="text-brand-400">.io</span></span>
+                </div>
+
+                <div class="hidden md:flex space-x-10">
+                    <a href="index.html" class="text-sm font-medium text-slate-300 hover:text-white transition">Beranda</a>
+                    <a href="networkstatus.html" class="text-sm font-medium text-slate-300 hover:text-white transition">Network Status</a>
+                    <a href="validator.html" class="text-sm font-medium text-slate-300 hover:text-white transition">Validator</a>
+                    <a href="docs.html" class="text-sm font-medium text-slate-300 hover:text-white transition">Docs</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4">
+                    <div class="flex items-center gap-2 text-xs text-green-400 font-mono bg-green-400/10 px-3 py-1 rounded-full border border-green-400/20">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        Mainnet Active
+                    </div>
+                    <button class="bg-white text-dark hover:bg-brand-400 transition-colors px-6 py-2.5 rounded-lg font-bold text-sm flex items-center gap-2 shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+                        <span>Connect Wallet</span>
+                        <i class="fa-solid fa-arrow-right -rotate-45 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-32 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-400/10 border border-brand-400/20 text-brand-400 text-xs font-semibold mb-6 backdrop-blur-md">
+                <i class="fa-solid fa-shield-halved"></i>
+                Proof of Authority Consensus
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold text-white mb-4">Trusted Validators</h1>
+            <p class="text-slate-400 max-w-2xl mx-auto text-lg">
+                Jaringan MediChain diamankan oleh institusi kesehatan terverifikasi. Transparansi performa dan keamanan data adalah prioritas utama.
+            </p>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel p-6 rounded-2xl flex items-center gap-5 relative overflow-hidden">
+                <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-2xl">
+                    <i class="fa-solid fa-server"></i>
+                </div>
+                <div>
+                    <div class="text-slate-400 text-sm font-medium mb-1">Active Nodes</div>
+                    <div class="text-3xl font-display font-bold text-white">89 <span class="text-lg text-slate-500 font-normal">/ 100</span></div>
+                </div>
+                <div class="absolute right-6 top-6 w-2 h-2 bg-green-500 rounded-full animate-ping"></div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl flex items-center gap-5 relative overflow-hidden">
+                <div class="w-14 h-14 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-2xl">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div>
+                    <div class="text-slate-400 text-sm font-medium mb-1">Security Bond</div>
+                    <div class="text-3xl font-display font-bold text-white">$42.5M</div>
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl flex items-center gap-5 relative overflow-hidden">
+                <div class="w-14 h-14 rounded-xl bg-brand-400/10 flex items-center justify-center text-brand-400 text-2xl">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div>
+                    <div class="text-slate-400 text-sm font-medium mb-1">Network Health</div>
+                    <div class="text-3xl font-display font-bold text-white">99.98%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+        <div class="glass-panel rounded-2xl overflow-hidden border border-white/5">
+            <div class="p-6 border-b border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+                <h3 class="font-display font-bold text-xl text-white">Leaderboard</h3>
+                
+                <div class="relative">
+                    <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+                    <input type="text" placeholder="Search Hospital..." class="bg-dark/50 border border-white/10 rounded-lg py-2 pl-9 pr-4 text-sm text-white focus:outline-none focus:border-brand-400/50 w-64 transition">
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-white/5 text-xs text-slate-400 uppercase tracking-wider font-semibold">
+                        <tr>
+                            <th class="px-6 py-5">Rank</th>
+                            <th class="px-6 py-5">Validator Entity</th>
+                            <th class="px-6 py-5">Status</th>
+                            <th class="px-6 py-5">Uptime (24h)</th>
+                            <th class="px-6 py-5 text-right">Blocks Mined</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm divide-y divide-white/5">
+                        
+                        <tr class="hover:bg-white/5 transition group cursor-pointer">
+                            <td class="px-6 py-5 font-bold text-lg font-display rank-1">#1</td>
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-dark font-bold text-lg border-2 border-brand-400 shadow-[0_0_15px_rgba(34,211,238,0.3)]">
+                                        <i class="fa-solid fa-hospital"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-white text-base group-hover:text-brand-400 transition">RSUP Cipto Mangunkusumo</div>
+                                        <div class="text-xs text-slate-500">Jakarta, ID • Verifier Lv. 5</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-400/10 text-green-400 border border-green-400/20">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                                    Online
+                                </span>
+                            </td>
+                            <td class="px-6 py-5 w-48">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-full progress-bar">
+                                        <div class="progress-fill" style="width: 100%"></div>
+                                    </div>
+                                    <span class="text-white font-mono text-xs">100%</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 text-right font-mono text-white">4,281,902</td>
+                        </tr>
+
+                        <tr class="hover:bg-white/5 transition group cursor-pointer">
+                            <td class="px-6 py-5 font-bold text-lg font-display rank-2">#2</td>
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-white border border-white/10">
+                                        <i class="fa-solid fa-stethoscope"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-white text-base group-hover:text-brand-400 transition">Siloam Hospitals Group</div>
+                                        <div class="text-xs text-slate-500">Tangerang, ID • Verifier Lv. 4</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-400/10 text-green-400 border border-green-400/20">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                                    Online
+                                </span>
+                            </td>
+                            <td class="px-6 py-5 w-48">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-full progress-bar">
+                                        <div class="progress-fill" style="width: 99.8%"></div>
+                                    </div>
+                                    <span class="text-white font-mono text-xs">99.8%</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 text-right font-mono text-white">3,900,125</td>
+                        </tr>
+
+                        <tr class="hover:bg-white/5 transition group cursor-pointer">
+                            <td class="px-6 py-5 font-bold text-lg font-display rank-3">#3</td>
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-white border border-white/10">
+                                        <i class="fa-solid fa-building-columns"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-white text-base group-hover:text-brand-400 transition">Kemenkes RI Node (DTO)</div>
+                                        <div class="text-xs text-slate-500">Official Gov Node</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-400/10 text-green-400 border border-green-400/20">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                                    Online
+                                </span>
+                            </td>
+                            <td class="px-6 py-5 w-48">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-full progress-bar">
+                                        <div class="progress-fill" style="width: 99.5%"></div>
+                                    </div>
+                                    <span class="text-white font-mono text-xs">99.5%</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 text-right font-mono text-white">3,105,442</td>
+                        </tr>
+
+                        <tr class="hover:bg-white/5 transition group cursor-pointer">
+                            <td class="px-6 py-5 font-bold text-lg font-display text-slate-500">#4</td>
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-white border border-white/10">
+                                        <i class="fa-solid fa-user-doctor"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-white text-base group-hover:text-brand-400 transition">Klinik Prodia Utama</div>
+                                        <div class="text-xs text-slate-500">Surabaya, ID • Verifier Lv. 3</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-400/10 text-yellow-400 border border-yellow-400/20">
+                                    <i class="fa-solid fa-circle-exclamation text-[10px]"></i>
+                                    Congested
+                                </span>
+                            </td>
+                            <td class="px-6 py-5 w-48">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-full progress-bar">
+                                        <div class="progress-fill bg-yellow-400" style="width: 85%; background: #fbbf24; box-shadow:none;"></div>
+                                    </div>
+                                    <span class="text-white font-mono text-xs">85.0%</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 text-right font-mono text-white">1,220,101</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="p-4 border-t border-white/5 flex justify-center items-center gap-2">
+                <button class="w-8 h-8 rounded hover:bg-white/10 text-slate-400 flex items-center justify-center transition"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="w-8 h-8 rounded bg-brand-600 text-white font-bold flex items-center justify-center shadow-lg shadow-brand-500/30">1</button>
+                <button class="w-8 h-8 rounded hover:bg-white/10 text-slate-400 flex items-center justify-center transition">2</button>
+                <button class="w-8 h-8 rounded hover:bg-white/10 text-slate-400 flex items-center justify-center transition">3</button>
+                <button class="w-8 h-8 rounded hover:bg-white/10 text-slate-400 flex items-center justify-center transition"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="glass-panel p-8 rounded-2xl border border-brand-400/30 text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-400/10 to-blue-600/10 opacity-50"></div>
+            
+            <div class="relative z-10">
+                <h2 class="text-2xl font-display font-bold text-white mb-3">Ingin Bergabung sebagai Node Validator?</h2>
+                <p class="text-slate-400 mb-8 max-w-xl mx-auto">
+                    Institusi kesehatan yang memenuhi syarat teknis dan legalitas dapat mengajukan permohonan untuk menjadi validator jaringan dan mendapatkan insentif.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button class="px-8 py-3 bg-white text-dark font-bold rounded-lg hover:bg-slate-200 transition shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                        Baca Persyaratan
+                    </button>
+                    <button class="px-8 py-3 border border-brand-400 text-brand-400 font-bold rounded-lg hover:bg-brand-400/10 transition">
+                        Ajukan Proposal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sedikit animasi saat hover di baris tabel agar bar uptime menyala
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                const fill = row.querySelector('.progress-fill');
+                if(fill) fill.style.filter = 'brightness(1.5)';
+            });
+            row.addEventListener('mouseleave', () => {
+                const fill = row.querySelector('.progress-fill');
+                if(fill) fill.style.filter = 'brightness(1)';
+            });
+        });
+    </script>
+</body>
+</html>
